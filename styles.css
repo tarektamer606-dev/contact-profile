@@ -1,0 +1,455 @@
+:root {
+  --bg-page: #f1f5f9;
+  --bg-dark: #0f172a;
+  --bg-dark-elevated: #1e293b;
+  --bg-card: #ffffff;
+  --border-subtle: #e2e8f0;
+  --border-hover: #cbd5e1;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-on-dark: #f8fafc;
+  --text-on-dark-muted: #94a3b8;
+
+  --accent-dark: #0f172a;
+  --accent-dark-hover: #1e293b;
+  --accent-whatsapp: #16a34a;
+  --accent-whatsapp-hover: #15803d;
+  --accent-facebook: #1877f2;
+  --accent-facebook-hover: #1465d1;
+  --accent-tiktok: #0f172a;
+  --accent-tiktok-hover: #27272a;
+  --accent-vodafone: #e11d48;
+  --accent-vodafone-hover: #be123c;
+  --accent-maps: #2563eb;
+  --accent-maps-hover: #1d4ed8;
+
+  --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 24px -6px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 20px 35px -10px rgba(15, 23, 42, 0.25);
+
+  --avatar-size: 128px;
+  --radius-card: 16px;
+  --radius-btn: 10px;
+  --transition: 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: "Cairo", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Profile Image and Name */
+.profile-header {
+  background: linear-gradient(180deg, var(--bg-dark) 0%, var(--bg-dark-elevated) 100%);
+  color: var(--text-on-dark);
+  padding: 2.5rem 0 2rem;
+  box-shadow: 0 4px 24px rgba(15, 23, 42, 0.14);
+}
+
+.profile-identity {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.avatar-ring {
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+  border-radius: 50%;
+  border: 4px solid #ffffff;
+  background-color: var(--bg-dark-elevated);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  transition: transform var(--transition);
+}
+
+.avatar-ring:hover {
+  transform: scale(1.03);
+}
+
+.profile-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.profile-name {
+  margin-top: 0.95rem;
+  font-size: clamp(1.55rem, 3.2vw, 2rem);
+  font-weight: 800;
+  color: var(--text-on-dark);
+}
+
+.profile-subtitle {
+  margin-top: 0.2rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-on-dark-muted);
+}
+
+/* Single-Column Main Container */
+.container {
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.65rem;
+  flex: 1;
+}
+
+.stack-section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.section-heading {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  padding-inline-start: 0.25rem;
+}
+
+.card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+/* Full-Width Stacked Card */
+.contact-card {
+  width: 100%;
+  min-width: 0;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  padding: 1.05rem 1.2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.contact-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-md);
+}
+
+.card-left {
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.platform-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.platform-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.icon-phone {
+  background-color: #e2e8f0;
+  color: var(--bg-dark);
+}
+
+.icon-whatsapp {
+  background-color: #dcfce7;
+  color: var(--accent-whatsapp);
+}
+
+.icon-facebook {
+  background-color: #dbeafe;
+  color: var(--accent-facebook);
+}
+
+.icon-tiktok {
+  background-color: #e2e8f0;
+  color: #0f172a;
+}
+
+.icon-instapay {
+  background-color: #ede9fe;
+  color: #6d28d9;
+}
+
+.icon-vodafone {
+  background-color: #ffe4e6;
+  color: var(--accent-vodafone);
+}
+
+.icon-maps {
+  background-color: #dbeafe;
+  color: var(--accent-maps);
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.platform-name {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.account-value {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  word-break: break-word;
+}
+
+.account-value[dir="ltr"] {
+  text-align: right;
+  unicode-bidi: isolate;
+}
+
+/* Action Buttons on Right */
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-shrink: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 1rem;
+  border-radius: var(--radius-btn);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  white-space: nowrap;
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--bg-dark);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--accent-dark);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-dark-hover);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+}
+
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.btn-secondary:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.btn-whatsapp {
+  background-color: var(--accent-whatsapp);
+  color: #ffffff;
+}
+
+.btn-whatsapp:hover {
+  background-color: var(--accent-whatsapp-hover);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+}
+
+.btn-facebook {
+  background-color: var(--accent-facebook);
+  color: #ffffff;
+}
+
+.btn-facebook:hover {
+  background-color: var(--accent-facebook-hover);
+  box-shadow: 0 4px 12px rgba(24, 119, 242, 0.25);
+}
+
+.btn-tiktok {
+  background-color: var(--accent-tiktok);
+  color: #ffffff;
+}
+
+.btn-tiktok:hover {
+  background-color: var(--accent-tiktok-hover);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.22);
+}
+
+.btn-instapay {
+  background-color: #6d28d9;
+  color: #ffffff;
+}
+
+.btn-instapay:hover {
+  background-color: #5b21b6;
+  box-shadow: 0 4px 12px rgba(109, 40, 217, 0.25);
+}
+
+.btn-vodafone {
+  background-color: var(--accent-vodafone);
+  color: #ffffff;
+}
+
+.btn-vodafone:hover {
+  background-color: var(--accent-vodafone-hover);
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+}
+
+.btn-maps {
+  background-color: var(--accent-maps);
+  color: #ffffff;
+}
+
+.btn-maps:hover {
+  background-color: var(--accent-maps-hover);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
+}
+
+.btn.is-copied {
+  background-color: #16a34a;
+  border-color: #16a34a;
+  color: #ffffff;
+}
+
+/* Footer */
+.site-footer {
+  background-color: var(--bg-dark);
+  color: var(--text-on-dark-muted);
+  text-align: center;
+  padding: 1.25rem;
+  font-size: 0.85rem;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translate(-50%, 24px);
+  background-color: var(--bg-dark);
+  color: #ffffff;
+  padding: 0.75rem 1.25rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  max-width: calc(100vw - 2rem);
+}
+
+.toast svg {
+  width: 18px;
+  height: 18px;
+  color: #4ade80;
+  flex-shrink: 0;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Mobile Responsive */
+@media (max-width: 560px) {
+  :root {
+    --avatar-size: 112px;
+  }
+
+  .container {
+    padding: 1.5rem 1rem 2.5rem;
+    gap: 1.35rem;
+  }
+
+  .contact-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 1rem;
+    gap: 0.9rem;
+  }
+
+  .card-actions {
+    width: 100%;
+  }
+
+  .card-actions .btn {
+    flex: 1;
+    width: 100%;
+  }
+}
